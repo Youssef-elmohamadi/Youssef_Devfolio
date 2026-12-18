@@ -101,7 +101,7 @@ export default function ContactClientPage() {
         className="text-section font-heading font-bold mb-6 text-center text-gray-900 dark:text-white tracking-tight"
         {...fadeInUp}
       >
-        {t("pageTitle")}
+        {t("title")}
       </motion.h1>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
