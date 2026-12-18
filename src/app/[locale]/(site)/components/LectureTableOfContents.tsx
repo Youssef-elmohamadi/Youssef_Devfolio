@@ -127,7 +127,7 @@ export default function LectureTableOfContents({
                   onClick={() => setIsOpen(false)}
                   className="flex items-center gap-2.5 p-3 mb-4 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:text-primary transition-colors"
                 >
-                  <FaArrowLeft className={`w-3.5 h-3.5 text-primary shrink-0 ${isRtl ? "" : "rotate-180"}`} />
+                  <FaArrowLeft className={`w-3.5 h-3.5 text-primary shrink-0 ${isRtl ? "rotate-180" : ""}`} />
                   <span>{backLabel || (isRtl ? "الرجوع للمحاضرات" : "Back to Lectures")}</span>
                 </Link>
               )}
@@ -168,7 +168,7 @@ export default function LectureTableOfContents({
             className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/90 dark:bg-[#0c1424]/90 border border-gray-200/90 dark:border-gray-800/90 text-xs font-semibold text-gray-700 dark:text-gray-200 hover:text-primary hover:border-primary/50 backdrop-blur-md shadow-sm hover:shadow-md transition-all group"
           >
             <div className="w-8 h-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
-              <FaArrowLeft className={`w-3.5 h-3.5 transition-transform ${isRtl ? "group-hover:translate-x-0.5" : "rotate-180 group-hover:-translate-x-0.5"}`} />
+              <FaArrowLeft className={`w-3.5 h-3.5 transition-transform ${isRtl ? "rotate-180 group-hover:translate-x-0.5" : "group-hover:-translate-x-0.5"}`} />
             </div>
             <div className="flex flex-col min-w-0">
               <span className="text-[10px] text-gray-400 dark:text-gray-500 font-mono uppercase tracking-wider">
