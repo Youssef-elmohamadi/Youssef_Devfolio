@@ -172,8 +172,8 @@ export default function LectureClient({ lecture, course }: LectureClientProps) {
         />
       </div>
 
-      {/* ── Page Layout: Main Article Content + Sticky TOC ── */}
-      <div className="flex flex-col lg:flex-row items-start justify-center gap-8 lg:gap-12 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      {/* ── Page Layout: Sticky TOC + Main Article Content ── */}
+      <div className="flex flex-col lg:flex-row-reverse items-start justify-center gap-8 lg:gap-12 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Center: Main Lecture Content */}
         <div className="flex-1 min-w-0 max-w-5xl w-full space-y-8">
           {/* Breadcrumbs */}
