@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getCourseBySlug, getCourses, normalizeSlug } from "@/lib/api/courses";
+import { getCourseBySlug, normalizeSlug } from "@/lib/api/courses";
 import { generateSEO } from "@/utils/seo";
 import { generateCourseSchema } from "@/lib/schema-generator";
 import JsonLd from "../../components/JsonLd";
@@ -53,22 +53,7 @@ export async function generateMetadata({ params }: CoursePageProps): Promise<Met
   });
 }
 
-export async function generateStaticParams() {
-  try {
-    const resEn = await getCourses({ per_page: 50 }, "en");
-    const resAr = await getCourses({ per_page: 50 }, "ar");
-    const params: { course: string }[] = [];
-    for (const c of [...(resEn.data || []), ...(resAr.data || [])]) {
-      const clean = normalizeSlug(c.slug);
-      if (clean && !params.some((p) => p.course === clean)) {
-        params.push({ course: clean });
-      }
-    }
-    return params;
-  } catch {
-    return [];
-  }
-}
+export const dynamic = "force-dynamic";
 
 export default async function CourseDetailPage({ params }: CoursePageProps) {
   const { course: rawSlug, locale } = await params;
