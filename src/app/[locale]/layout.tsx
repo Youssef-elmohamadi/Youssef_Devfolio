@@ -68,6 +68,9 @@ export const metadata: Metadata = {
       "Hi, I'm Youssef, a Frontend Developer and Computer Science student. Explore my projects and articles on React, Next.js, and more.",
     images: ["https://the-forge-one.vercel.app/elmohammadi.jpg"],
   },
+  other: {
+    "google-adsense-account": "ca-pub-8458875252916600",
+  },
 };
 
 export default async function LocaleLayout({
@@ -92,6 +95,11 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} dir={dir} className={locale === "ar" ? "font-arabic" : ""}>
       <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8458875252916600"
+          crossOrigin="anonymous"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
