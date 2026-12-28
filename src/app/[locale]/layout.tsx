@@ -3,6 +3,7 @@ import BuyMeACoffee from "@/components/BuyMeACoffee";
 import { ThemeContextProvider } from "@/app/context/ThemeContext";
 import { SidebarProvider } from "@/app/context/SidebarContext";
 import { LocaleSlugProvider } from "@/context/LocaleSlugContext";
+import { AdSenseLoader } from "@/components/adsense/AdSenseAds";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
@@ -68,9 +69,6 @@ export const metadata: Metadata = {
       "Hi, I'm Youssef, a Frontend Developer and Computer Science student. Explore my projects and articles on React, Next.js, and more.",
     images: ["https://the-forge-one.vercel.app/elmohammadi.jpg"],
   },
-  other: {
-    "google-adsense-account": "ca-pub-8458875252916600",
-  },
 };
 
 export default async function LocaleLayout({
@@ -95,11 +93,6 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} dir={dir} className={locale === "ar" ? "font-arabic" : ""}>
       <head>
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8458875252916600"
-          crossOrigin="anonymous"
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -137,6 +130,7 @@ export default async function LocaleLayout({
       <body
         className={`bg-white font-sans text-gray-900 transition-colors dark:bg-gray-900 dark:text-gray-100 ${inter.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable} ${cairo.variable} ${locale === "ar" ? cairo.className : inter.className} antialiased`}
       >
+        <AdSenseLoader />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <LocaleSlugProvider>
             <ThemeContextProvider>

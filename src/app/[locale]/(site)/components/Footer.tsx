@@ -91,6 +91,13 @@ export default async function Footer() {
             <p className="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400">
               {t("rights", { year: new Date().getFullYear() })}
             </p>
+            <span className="hidden sm:inline-block text-gray-300 dark:text-gray-700">|</span>
+            <Link
+              href="/privacy"
+              className="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 hover:text-primary transition-colors"
+            >
+              {t("privacy")}
+            </Link>
           </div>
 
           <div className="flex items-center gap-3.5 sm:gap-4">

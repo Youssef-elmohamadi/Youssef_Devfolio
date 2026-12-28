@@ -6,6 +6,7 @@ import {
   ListBulletIcon,
 } from "@heroicons/react/24/outline";
 import ProgressBar from "./ProgressBar";
+import { AdSlot, AD_SLOTS } from "@/components/adsense/AdSenseAds";
 
 interface TableOfContentsProps {
   content: Array<{
@@ -217,6 +218,11 @@ const TableOfContents = ({ content, lang = "en" }: TableOfContentsProps) => {
             ))}
           </ul>
         </div>
+        <AdSlot
+          slot={AD_SLOTS.articleSidebar}
+          format="rectangle"
+          className="mt-6 hidden lg:block"
+        />
       </motion.aside>
     </>
   );

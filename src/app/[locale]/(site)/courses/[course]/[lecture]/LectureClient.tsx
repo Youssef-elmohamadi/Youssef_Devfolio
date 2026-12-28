@@ -22,6 +22,7 @@ import LectureMarkdownRenderer, {
 } from "@/app/[locale]/(site)/components/LectureMarkdownRenderer";
 import LectureTableOfContents from "@/app/[locale]/(site)/components/LectureTableOfContents";
 import SocialShareButtons from "@/app/[locale]/(site)/components/SocialShareButtons";
+import { AdSlot, AD_SLOTS } from "@/components/adsense/AdSenseAds";
 import type { LectureDetail, CourseDetail } from "@/types/courses";
 
 interface LectureClientProps {
@@ -284,6 +285,8 @@ export default function LectureClient({ lecture, course }: LectureClientProps) {
           <article className="prose prose-lg max-w-none dark:prose-invert">
             <LectureMarkdownRenderer content={lecture.content} isDark={isDark} />
           </article>
+
+          <AdSlot slot={AD_SLOTS.lessonEnd} className="mt-12" />
 
           {/* ── Bottom Unified Completion & Navigation Box ──────── */}
           <div className="bg-white/90 dark:bg-[#0c1424]/90 backdrop-blur-xl rounded-2xl sm:rounded-3xl border border-gray-200/90 dark:border-gray-800/90 p-4 sm:p-7 space-y-5 sm:space-y-6 shadow-sm">

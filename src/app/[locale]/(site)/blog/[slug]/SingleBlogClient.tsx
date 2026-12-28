@@ -18,6 +18,7 @@ import ArticleTable from "../../components/ArticleTable";
 import ArticleEndHelper from "../../components/ArticleEndHelper";
 import ArticleEndSentinel from "../../components/ArticleEndSentinel";
 import FormattedArticleText, { renderFormattedContent } from "../../components/FormattedArticleText";
+import { AdSlot, AD_SLOTS } from "@/components/adsense/AdSenseAds";
 import { useTheme } from "@/app/context/ThemeContext";
 import { formatRelativeTime } from "@/utils/formatDate";
 import { useTranslations, useLocale } from "next-intl";
@@ -402,6 +403,8 @@ const SingleBlogClient = ({
             });
           })()}
         </article>
+
+        <AdSlot slot={AD_SLOTS.articleEnd} className="mt-12" />
 
         {/* Fallback Sentinel if article has fewer than 2 headings */}
         <ArticleEndSentinel id="article-end-fallback" />
