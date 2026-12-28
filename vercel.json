@@ -1,12 +1,15 @@
 {
-  "headers": [
+  "redirects": [
     {
-      "source": "/sitemap.xml",
-      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
-    },
-    {
-      "source": "/sitemap-:id.xml",
-      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "the-forge-one.vercel.app"
+        }
+      ],
+      "destination": "https://elmohamadi.site/$1",
+      "permanent": true
     }
   ]
 }
